@@ -4,6 +4,8 @@ A local flasher for the [M5Stack Cardputer-Adv](https://docs.m5stack.com/en/core
 
 Published by [msrexe](https://github.com/msrexe).
 
+![Device view showing the installed User Demo firmware](docs/screenshots/device.png)
+
 This project is aimed at Cardputer-Adv hardware:
 
 | | |
@@ -21,6 +23,7 @@ cardputer-adv/
 ├── start.sh          Set up if needed, then launch the UI
 ├── requirements.txt  Python dependencies
 ├── LICENSE           MIT
+├── docs/screenshots/ UI captures
 ├── flasher/
 │   ├── flash.py      Web UI server and CLI
 │   ├── start.sh      Start the UI and open the browser
@@ -94,6 +97,20 @@ You can also start the server without the helper script:
 Then open [http://127.0.0.1:8790](http://127.0.0.1:8790) yourself.
 
 Keep the Cardputer-Adv plugged in while the page is open. The **Device** tab reads chip, flash, and firmware details over USB. The first read can take several seconds.
+
+## Screenshots
+
+### Device
+
+![Firmware Station Device tab](docs/screenshots/device.png)
+
+### Marketplace
+
+![Firmware Station Marketplace tab](docs/screenshots/marketplace.png)
+
+### Custom flash
+
+![Firmware Station Custom flash tab](docs/screenshots/custom-flash.png)
 
 ## Connect the device
 
