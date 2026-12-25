@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="msrexe">
+  <title>Cardputer ADV · Firmware Station</title>
+  <link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+  <div class="bg"></div>
+  <header class="top">
+    <div class="brand">
+      <div class="mark">CA</div>
+      <div>
+        <strong>Cardputer ADV</strong>
+        <span>Firmware station</span>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Sections">
+      <button class="tab active" data-view="device" type="button">Device</button>
+      <button class="tab" data-view="market" type="button">Marketplace</button>
+      <button class="tab" data-view="flash" type="button">Custom flash</button>
+    </nav>
+    <div class="top-actions">
+      <div id="connPill" class="pill off">No device</div>
+      <button id="refreshBtn" class="ghost" type="button">Refresh</button>
+    </div>
+  </header>
+  <div id="installBanner" class="install-banner hidden" role="status" aria-live="polite">
+    <div class="install-banner-copy">
+      <strong id="installBannerTitle">Installing firmware</strong>
+      <span id="installBannerText" class="muted">Keep the Cardputer ADV connected.</span>
+    </div>
+    <div class="progress-wrap banner-progress">
+      <div id="installBannerBar" class="progress-bar"></div>
+    </div>
+  </div>
+
+  <main>
+    <section id="view-device" class="view">
+      <section class="panel hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Installed firmware</p>
+          <h1 id="fwTitle">Reading…</h1>
+          <p id="fwSub" class="muted">Collecting version and build details over USB.</p>
+          <div class="hero-tags">
+            <span>ESP32-S3</span>
+            <span>8 MB flash</span>
+            <span>240 × 135</span>
+            <span>Cardputer ADV</span>
+          </div>
+        </div>
+        <div class="hero-meta">
+          <div><span>Project</span><b id="fwProject">—</b></div>
+          <div><span>Build</span><b id="fwBuild">—</b></div>
+          <div><span>ESP-IDF</span><b id="fwIdf">—</b></div>
+          <div><span>Package</span><b id="fwHint">—</b></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Hardware</h2>
+          <span id="probeAge" class="muted">Not read yet</span>
+        </div>
+        <div id="statusGrid" class="grid"></div>
+      </section>
+    </section>
+
+    <section id="view-market" class="view hidden">
+      <section class="panel market-head">
+        <div>
+          <p class="eyebrow">Popular firmware</p>
+          <h2>Marketplace</h2>
+          <p class="muted">Official Cardputer ADV builds from public GitHub releases. Install writes the selected image to this device.</p>
+        </div>
+        <div class="market-tools">
+          <input id="marketSearch" type="search" placeholder="Search firmware">
+          <div id="marketFilters" class="filters"></div>
+        </div>
+      </section>
+      <div id="marketGrid" class="market-grid"></div>
+    </section>
+
+    <section id="view-flash" class="view hidden">
+      <div class="flash-layout">
+        <section class="panel flash">
+          <div class="panel-head">
+            <h2>Custom firmware</h2>
+            <button id="restoreBtn" class="ghost" type="button">Official V0.3</button>
+          </div>
+          <label for="url">URL or local .bin / .zip path</label>
+          <div class="row">
+            <input id="url" placeholder="https://github.com/.../firmware.bin">
+            <button id="previewBtn" class="ghost" type="button">Inspect</button>
+          </div>
+          <label for="port">Port</label>
+          <select id="port"></select>
+          <div id="preview" class="preview hidden"></div>
+          <div class="progress-wrap">
+            <div id="progressBar" class="progress-bar"></div>
+          </div>
+          <div class="flash-actions">
+            <button id="go" type="button">Install</button>
+            <div id="jobState" class="muted">Ready</div>
+          </div>
+        </section>
+
+        <section class="panel log-panel">
+          <div class="panel-head">
+            <h2>Activity log</h2>
+            <span class="muted">esptool output</span>
+          </div>
+          <pre id="log"></pre>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-card">
+      <p class="eyebrow">Confirm install</p>
+      <h2 id="modalTitle">Install firmware?</h2>
+      <p id="modalBody" class="muted"></p>
+      <div class="modal-actions">
+        <button id="modalCancel" class="ghost" type="button">Cancel</button>
+        <button id="modalConfirm" type="button">Install</button>
+      </div>
+    </div>
+  </div>
+  <script src="/web/app.js"></script>
+</body>
+</html>
